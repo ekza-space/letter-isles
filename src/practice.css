@@ -152,7 +152,7 @@
   .focus-options button:enabled:hover {filter:brightness(1.05);transform:translateY(-3px)}
 }
 @media (max-width: 610px) {
-  .focus-school header {margin-left: 36px; margin-right: 0}
+  .focus-school header.embedded {margin-inline: 40px}
   .focus-school .pill {padding: 0 11px; font-size: 16px; gap: 3px}
   .focus-feedback {font-size: 16px}
   .focus-stars {gap: 2px; padding: 7px 9px}
@@ -177,7 +177,8 @@
 }
 @media (max-width: 365px) {
   .focus-school {padding-inline: 8px}
-  .focus-school header.embedded {margin-inline: 42px 0}
+  .focus-school header.embedded {margin-inline: 42px; gap: 3px}
+  .focus-school .embedded .pill {padding-inline: 5px; font-size: 14px; white-space: nowrap}
   .focus-stars {gap: 0; padding: 6px}
   .focus-stars svg {width:18px}
   .focus-card {padding-inline: 7px}

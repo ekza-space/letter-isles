@@ -1,5 +1,9 @@
 # Letter Isles
 
+## 1.1.1 · 2027-01-01
+
+- Leave space for the preview player’s close button next to the pronunciation control on narrow screens.
+
 ## 1.1.0 · 2027-01-01
 
 - Learn one letter in four steps. Pick any of the 59 cards, get hints, build words and resume unfinished letters on this device.

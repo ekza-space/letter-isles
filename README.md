@@ -22,7 +22,7 @@ Choose **Map** to return to the islands. Use Space's **⋯** menu to leave the g
 
 The game uses the regular sandbox and needs no account or special capabilities. It requests no microphone, chat, tracking or purchases. Art and type are bundled. Speech uses only installed voices reporting local service. A missing voice leaves the visual activities available.
 
-The SDK saves a local snapshot after each new card, completed task, correct answer and preference change. Each letter earns one star per activity. The game remembers both alphabets, the last book pages, sound and language. The two mixed five-question rounds start over on re-entry. Single-letter practice remembers the next task for each letter. Progress belongs to this browser and release. Each release has its own save slot. Space can import card progress from 1.0.1 into 1.1.0. Another device or cleared storage starts fresh. Standalone previews keep a separate local save.
+The SDK saves a local snapshot after each new card, completed task, correct answer and preference change. Each letter earns one star per activity. The game remembers both alphabets, the last book pages, sound and language. The two mixed five-question rounds start over on re-entry. Single-letter practice remembers the next task for each letter. Progress belongs to this browser and release. Each release has its own save slot. Space can import card progress from 1.0.1 into 1.1.1. Another device or cleared storage starts fresh. Standalone previews keep a separate local save.
 
 ## Build and verify
 

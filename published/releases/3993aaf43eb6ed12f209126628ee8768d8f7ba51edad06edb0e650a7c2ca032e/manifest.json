@@ -1,0 +1,9 @@
+{
+  "protocol": 1,
+  "id": "letter-isles",
+  "title": "Letter Isles · Острова букв",
+  "frame": {
+    "url": "./frame.html",
+    "sha256": "f49df1e885c4a05d4f88651a9f7236ee509361ed2658631f960a4c1edb0a5942"
+  }
+}
