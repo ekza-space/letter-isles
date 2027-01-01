@@ -16,7 +16,8 @@ button:disabled{cursor:default}
 header,.right-tools,.langs,.total,.circle,.pill,.sign,.earned,.wordline,.paging,.steps,.choices,.feedback,.collect,.again,.prizes,.feedback b{display:flex;align-items:center;justify-content:center;gap:8px}
 header{position:absolute;inset:var(--safe-top) var(--safe-x) auto;justify-content:space-between;z-index:5;pointer-events:none}
 header>*{pointer-events:auto}
-header.embedded{margin-left:48px}
+/* Portal Hall owns the upper left. Preview and builder players own the upper right. */
+header.embedded{margin-inline:40px}
 .total,.langs,.circle,.pill,.sign,.speech,.earned{background:var(--ice);box-shadow:var(--lift);border-radius:100px}
 .total,.langs,.circle,.pill{min-height:48px}
 .total{padding:5px 16px 5px 10px;gap:5px;font-size:23px}
@@ -125,7 +126,7 @@ h2{font-size:clamp(23px,3.6vmin,40px)}
 }
 @media(max-width:550px){
   header{inset-inline:9px}
-  header.embedded{margin-left:47px}
+  header.embedded{margin-inline:43px}
   .total,.circle,.pill,.langs{min-height:43px}
   .langs{padding:2px}
   .langs button{min-width:41px;padding:0 7px;font-size:15px}
@@ -195,13 +196,19 @@ h2{font-size:clamp(23px,3.6vmin,40px)}
 }
 
 @media(max-width:365px){
-  header.embedded{margin-left:45px}
+  header.embedded{margin-inline:42px}
+  .embedded .total small{display:none}
+  .embedded .pill{padding:0 6px;font-size:15px}
   .langs button{min-width:36px;padding:0 6px}
   .feedback{gap:7px;font-size:14px}
   .feedback .pill,.again .pill{padding:0 9px;font-size:15px}
   .total{gap:3px}
   .quiz h2{font-size:20px}
   .speech{display:none}
+}
+@media(min-aspect-ratio: 1/1) and (max-width:900px) {
+  .embedded + .map h1{top:18px;font-size:min(5vw,9vh);width:95%}
+  .embedded .langs button{min-width:37px;padding:0 6px}
 }
 @media(min-aspect-ratio: 1/1) and (max-width:760px) {
   h1{top:12px;font-size:min(5.1vw,9vh)}
