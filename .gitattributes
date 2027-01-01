@@ -1,0 +1,3 @@
+published/releases/** -text -diff
+assets/Nunito.ttf binary
+assets/OFL.txt whitespace=-blank-at-eol
