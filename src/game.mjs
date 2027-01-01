@@ -1,5 +1,7 @@
 import {connectGame} from '@ekza/space-game-sdk/frame';
 import {alphabet, modes, restore, makeRound, award, splitWord} from './lessons.mjs';
+import {lessonSteps, markStep, recommended} from './course.mjs';
+import {practice} from './practice.mjs';
 import {kitten} from './kitten.mjs';
 import {island} from './islands.mjs';
 import {picture} from './pictures.mjs';
@@ -7,7 +9,7 @@ import {icon, sea} from './sea.mjs';
 
 const copy = {
   ru: {
-    title: 'Острова букв', book: 'Азбука', match: 'Найди пару', listen: 'Слова',
+    title: 'Острова букв', book: 'Учим буквы', course:'Учим', continue:'Продолжить', practice:'Тренировка', learned:'Пройдено букв', alphabet:'Алфавит', match: 'Найди пару', listen: 'Слова',
     invite: 'Куда поплывём?', map: 'Карта', exit: 'Выйти', sound: 'Звук', voice: 'Послушать',
     matchTask: 'Где маленькая буква?', listenTask: 'Какая буква спряталась?',
     hint: 'Подсказка', again: 'Попробуй ещё!', correct: 'Верно!', next: 'Дальше', finish: 'Готово',
@@ -16,13 +18,20 @@ const copy = {
     letter: 'Буква', choose: 'Выбери букву', round: 'Задание',
   },
   en: {
-    title: 'Letter Isles', book: 'Alphabet', match: 'Match pairs', listen: 'Word hunt',
+    title: 'Letter Isles', book: 'Alphabet', course:'Learn', continue:'Continue', practice:'Practice', learned:'Letters completed', alphabet:'Alphabet', match: 'Match pairs', listen: 'Word hunt',
     invite: 'Where to next?', map: 'Map', exit: 'Exit', sound: 'Sound', voice: 'Listen',
     matchTask: 'Find the little letter', listenTask: 'Which letter is missing?',
     hint: 'Hint', again: 'Try again!', correct: 'Well done!', next: 'Next', finish: 'Finish',
     repeat: 'Play again', victory: 'Great work!', progress: 'Stars collected', prev: 'Previous',
     noVoice: 'No voice available. Tap the light bulb.', read: 'No voice on this device',
     letter: 'Letter', choose: 'Choose a letter', round: 'Question',
+  },
+  zh: {
+    title: '字母群岛', book: '学字母', course:'学习', continue:'继续', practice:'练习', learned:'已学字母', alphabet:'字母表',
+    match: '大小写配对', listen: '单词游戏', invite: '去哪里？', map:'地图', exit:'退出', sound:'声音', voice:'听一听',
+    matchTask:'哪个是小写字母？', listenTask:'缺了哪个字母？', hint:'提示', again:'再试试！', correct:'答对了！',
+    next:'下一步', finish:'完成', repeat:'再玩一次', victory:'太棒了！', progress:'收集的星星', prev:'上一步',
+    noVoice:'没有语音，请点灯泡。', read:'此设备没有对应的语音', letter:'字母', choose:'选一个字母', round:'题目',
   },
 };
 
@@ -72,7 +81,15 @@ export function start({context, saved, save, exit, embedded}) {
   let audio;
   const book = () => alphabet[state.lang];
   const record = () => state[state.lang];
-  const text = () => copy[state.lang];
+  // The host chooses the interface. The child chooses what to study.
+  const ui = context.language === 'ru' || context.language === 'zh' ? context.language : 'en';
+  const text = () => copy[ui];
+  let disposeLesson;
+  function stopLesson() {
+    disposeLesson?.();
+    disposeLesson = null;
+    voice.stop();
+  }
   const target = () => mode === 'book' ? book()[record().page] : round[step]?.row;
   const question = () => (mode === 'match' || mode === 'listen') && step < round.length;
 
@@ -104,13 +121,13 @@ export function start({context, saved, save, exit, embedded}) {
     const t = text(), onMap = mode === 'map';
     const count = modes.reduce((total,k) => total + record()[k].length, 0);
     const progress = `<div class="total" aria-label="${t.progress}">${icon('star',29)}${count}<small>/ ${book().length * 3}</small></div>`;
-    const sw = `<div class="langs">${['ru','en'].map(lang =>
-      button(lang, lang==='ru'?'Русский':'English',lang.toUpperCase(),'',
+    const sw = `<div class="langs" role="group" aria-label="${t.alphabet}">${['ru','en'].map(lang =>
+      button(lang, lang==='ru'?'Русский':'English',lang==='ru'?'А–Я':'A–Z','',
         `aria-pressed="${state.lang === lang}" lang="${lang}"`)).join('')}</div>`;
     return `<header class="${embedded ? 'embedded' : ''}">
       ${onMap ? progress : button('map',t.map,icon('back') + t.map,'pill')}
       <div class="right-tools">
-        ${onMap ? sw : progress}
+        ${onMap || mode==='book' ? sw : progress}
         ${button('toggle',t.sound,icon(state.sound?'volume':'muted'),'circle',`aria-pressed="${state.sound}"`)}
       </div>
     </header>`;
@@ -118,6 +135,9 @@ export function start({context, saved, save, exit, embedded}) {
 
   function map() {
     const t = text();
+    const next = recommended(record());
+    const ch = book()[next][0];
+    const label = (record().resume !== null ? t.continue : record().path[next] === lessonSteps ? t.repeat : t.course) + ' ' + ch + ch.toLowerCase();
     return `<div class="map">
       ${logo(t.title)}
       <div class="isles">
@@ -130,31 +150,39 @@ export function start({context, saved, save, exit, embedded}) {
            <span class="sign">${t[key]} ${icon('next',20)}</span>
            <span class="earned">${icon('star',20)} ${record()[key].length} / ${book().length}</span>`,
           'destination '+key)).join('')}
-        <div class="mascot">${kitten()}<span class="speech">${t.invite}</span></div>
+        <div class="mascot">${kitten()}${button('resume',label,label + icon('next',20),'speech study-link')}</div>
       </div>
     </div>`;
   }
   function word(row, masked) {
     const [before,letter,after] = splitWord(row);
-    return `<strong class="word">${before}<b>${masked ? '?' : letter}</b>${after}</strong>`;
+    return `<strong lang="${state.lang}" class="word">${before}<b>${masked ? '?' : letter}</b>${after}</strong>`;
   }
   function playVoice() {
     return button('say',text().voice,icon('volume',24),'circle play');
   }
   function library() {
     const t = text(), row = target(), [ch,,pic] = row;
+    const completed = record().path.filter(n => n===lessonSteps).length;
+    const progress = record().path[record().page];
+    const action = progress === lessonSteps ? t.repeat : progress ? t.continue : t.practice;
+    const label = action + ' ' + ch + ch.toLowerCase();
     return `<div class="lesson library">
       <section class="page">
         <div class="letter">${ch}<small>${ch.toLowerCase()}</small></div>
         <div class="picture">${picture(pic)}</div>
         <div class="wordline">${word(row,false)}${playVoice()}</div>
         <div class="paging">${button('prev',t.prev,icon('next'),'circle reverse')}
-          ${record().page + 1} / ${book().length}
+          ${button('practice',label,label + icon('next',18),'pill primary drill')}
           ${button('next',t.next,icon('next'),'circle')}</div>
         <span class="voice-notice" role="status"></span>
       </section>
-      <section class="alphabet"><h2>${t.choose}</h2><div class="grid">
-      ${book().map(([letter],i) => button('page',letter, letter,
+      <section class="alphabet"><h2>${t.choose}</h2>
+      <div class="course-progress"><label for="course-meter">${t.learned} · ${completed} / ${book().length}</label>
+        <progress id="course-meter" max="${book().length}" value="${completed}"></progress>
+      </div>
+      <div class="grid" lang="${state.lang}">
+      ${book().map(([letter],i) => button('page',letter, letter + (record().path[i] === lessonSteps ? icon('star',18) : record().path[i] ? '<i></i>' : ''),
         (record().book.includes(letter) ? 'seen ' : '') + (letter === ch ? 'selected' : ''),
         `data-key="${i}" aria-pressed="${letter === ch}"`)).join('')}
       </div></section>
@@ -195,7 +223,7 @@ export function start({context, saved, save, exit, embedded}) {
   root.innerHTML = sea() + '<div id="view"></div>';
   const view = document.getElementById('view');
   function render(focus) {
-    document.documentElement.lang = state.lang;
+    document.documentElement.lang = ui;
     root.className = mode === 'map' ? 'home' : 'learning';
     view.innerHTML = header() + (mode==='map' ? map() :
       `<div class="desk">${mode==='book' ? library() : quiz()}</div>`);
@@ -205,6 +233,39 @@ export function start({context, saved, save, exit, embedded}) {
     record().page = (index + book().length) % book().length;
     award(record(),'book',target()[0]);
     save(state);
+  }
+  function train(index) {
+    mode = 'book';
+    page(index);
+    const active = record();
+    const seen = active.path[index];
+    mode = 'practice';
+    const returnToBook = (next) => {
+      stopLesson();
+      mode = 'book';
+      if (next) page(recommended(active));
+      render('[data-do="practice"]');
+    };
+    if (seen < lessonSteps) active.resume = index;
+    save(state);
+    root.className = 'learning';
+    disposeLesson = practice({
+      root:view, lang:state.lang, ui, embedded, index, step:seen === lessonSteps ? 0 : seen,
+      speak(row) {
+        if (!state.sound) { state.sound = true; save(state); }
+        voice.say(row,state.lang, () => {
+          const notice = view.querySelector('.voice-notice');
+          if (notice) notice.textContent = text().read;
+        });
+      },
+      onStep(n) {
+        markStep(active,n);
+        save(state);
+        pop(true);
+      },
+      onDone: () => returnToBook(true),
+      onBack: () => returnToBook(false),
+    });
   }
   function clearQuestion() { solved = false; missed = ''; hint = false; }
   function act(action, key, keyboard) {
@@ -223,7 +284,13 @@ export function start({context, saved, save, exit, embedded}) {
       return;
     }
     if (action === 'ru' || action === 'en') {
-      state.lang = action; save(state); pop(false); render(focus); return;
+      state.lang = action;
+      if (mode === 'book') page(record().page); else save(state);
+      pop(false); render(focus); return;
+    }
+    if (action === 'resume' || action === 'practice') {
+      train(action === 'resume' ? recommended(record()) : record().page);
+      return;
     }
     if (action === 'map') {
       const last = mode;
@@ -259,10 +326,10 @@ export function start({context, saved, save, exit, embedded}) {
   }
   const click = event => {
     const el = event.target.closest('button');
-    if (el && !el.disabled) act(el.dataset.do, el.dataset.key, event.detail === 0);
+    if (el?.dataset.do && !el.disabled) act(el.dataset.do, el.dataset.key, event.detail === 0);
   };
   const keydown = event => {
-    if (event.altKey || event.metaKey || event.ctrlKey || event.repeat) return;
+    if (mode === 'practice' || event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return;
     if (event.key === 'Escape') {
       if (mode !== 'map') act('map',undefined,true);
       else if (embedded) exit();
@@ -279,7 +346,7 @@ export function start({context, saved, save, exit, embedded}) {
   document.addEventListener('visibilitychange',pause);
   render();
   return () => {
-    voice.stop();
+    stopLesson();
     void audio?.close().catch(()=>{});
     root.removeEventListener('click',click);
     document.removeEventListener('keydown',keydown);

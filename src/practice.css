@@ -1,0 +1,220 @@
+/* Focused lessons share the island, controls and illustrated vocabulary. */
+.focus-school {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: var(--safe-top) var(--safe-x) max(16px, env(safe-area-inset-bottom));
+}
+.focus-school header {position: static; gap: 5px}
+.focus-stars, .focus-prompt, .focus-slots, .focus-options, .focus-options button,
+.focus-feedback, .focus-feedback strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.focus-stars {
+  border-radius: 30px;
+  background: #136686ba;
+  padding: 8px 14px;
+  gap: 5px;
+  box-shadow: inset 0 3px 4px #0f396238;
+}
+.focus-stars span:not(.focus-gold) {filter: brightness(0) invert(1); opacity: .63}
+.focus-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 16px 3px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.focus-card {
+  width: min(810px, 100%);
+  display: grid;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 3.2vh, 30px);
+  background: var(--ice);
+  border: 5px solid white;
+  border-radius: clamp(26px, 6vmin, 50px);
+  box-shadow: 0 7px 0 #e9cda6, 0 14px 20px #0f61964d;
+  padding: clamp(15px, 3.5vmin, 35px) clamp(10px, 3vw, 32px);
+  text-align: center;
+}
+.focus-card h2 {font-size: clamp(21px, min(5.5vw, 5vh), 36px)}
+.focus-prompt {
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 10px 24px;
+  color: #1762b9;
+  background: #ddf7ff;
+  padding: clamp(8px, 1.8vmin, 18px);
+  border-radius: clamp(18px, 4vmin, 32px);
+}
+.focus-image {width: min(28vw, 22vh, 184px)}
+.focus-pair {
+  font-size: clamp(70px, min(19vh, 24vw), 158px);
+  font-weight: 1000;
+  line-height: 1;
+  letter-spacing: -.025em;
+}
+.focus-pair b {color:#dc4354; font-weight: inherit}
+[data-task=find] .focus-pair {font-size: clamp(60px, min(16vh, 20vw), 110px)}
+.focus-gap {
+  color: var(--ink);
+  font-size: clamp(24px, 7.5vw, 57px);
+  letter-spacing: .02em;
+}
+.focus-gap b {
+  display: inline-block;
+  background: white;
+  color: #dc4354;
+  border: 3px dashed #ec7e8a;
+  border-radius: .32em;
+  min-width: .95em;
+  margin: 0 .025em;
+}
+.focus-slots {gap: .085em; font-size: clamp(20px, 6.6vw, 46px)}
+.focus-slots span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.04em;
+  height: 1.4em;
+  background: #fff;
+  border-bottom: .07em solid #a2cde1;
+  border-radius: .22em;
+}
+.focus-slots .focus-pending {color: #ce3c51; border-color: #fa7580}
+.focus-slots .focus-waiting {color: #6b8190}
+.focus-slots .focus-filled {background: #037d76; color: white; border-color: #095e64}
+.focus-options {width: 100%; gap: clamp(6px, 1.8vw, 20px); flex-wrap: wrap}
+.focus-options button {
+  background: #ffe198;
+  color: var(--ink);
+  font-size: clamp(42px, 8vh, 70px);
+  font-weight: 1000;
+  border-radius: .4em;
+  box-shadow: 0 5px 0 #f6b952;
+  width: min(24vw, 16vh, 132px);
+  height: min(22vw, 14vh, 106px);
+  position: relative;
+  padding-bottom: .1em;
+}
+[data-task=find] .focus-options {flex-wrap: nowrap}
+[data-task=find] .focus-options button {
+  flex-direction: column;
+  flex: 1;
+  height: auto;
+  min-width: 0;
+  gap: .45em;
+  border-radius: 1.1em;
+  font-size: clamp(13px, 3.65vw, 25px);
+  padding: .5em .1em;
+}
+[data-task=find] .focus-options svg {width: min(100%, 16vh, 134px)}
+[data-task=find] .focus-options span {overflow-wrap: anywhere}
+[data-task=spell] .focus-options {
+  gap: clamp(7px, 1.6vw, 12px);
+  row-gap: 13px;
+}
+[data-task=spell] .focus-options button {
+  height: clamp(46px, 11vw, 72px);
+  width: clamp(43px, 11vw, 61px);
+  font-size: clamp(30px, 8vw, 44px);
+  border-radius: .32em;
+}
+.focus-options .focus-hit {background: #9af4c5; box-shadow: 0 5px 0 #40c48d; animation: tada .35s ease}
+.focus-options .focus-hit::after {
+  content: "✓";
+  position: absolute;
+  top: -6px;
+  right: -3px;
+  color: white;
+  background: #007868;
+  border-radius: 50%;
+  font-size: 15px;
+  width: 24px;
+  line-height: 24px;
+}
+[data-task=spell] .focus-options .focus-hit {opacity: .34; box-shadow: none; animation: none}
+[data-task=spell] .focus-options .focus-hit::after {display:none}
+.focus-options .focus-miss {background:#ffc9bd; box-shadow: 0 5px 0 #ec9682; animation:shake .35s}
+.focus-options .focus-clue {background: #fff0b0; outline: 4px dashed #0d8772; outline-offset: -4px}
+.focus-options .focus-clue:focus-visible {outline: 4px solid #1660af; outline-offset: 3px}
+.focus-feedback {gap: clamp(6px, 2vw, 20px); min-height: 48px; color: #99411b}
+.focus-feedback span:empty {display: none}
+.focus-feedback strong {gap: 4px; color: #007364}
+.focus-hint {background: #ffe7b0; color: #784309}
+.focus-school .voice-notice {color: #704128; font-size:14px}
+@media (hover:hover) {
+  .focus-options button:enabled:hover {filter:brightness(1.05);transform:translateY(-3px)}
+}
+@media (max-width: 610px) {
+  .focus-school header {margin-left: 36px; margin-right: 0}
+  .focus-school .pill {padding: 0 11px; font-size: 16px; gap: 3px}
+  .focus-feedback {font-size: 16px}
+  .focus-stars {gap: 2px; padding: 7px 9px}
+  .focus-stars svg {width: 21px}
+  .focus-image {width: min(31vw, 19vh)}
+  [data-task=pair] .focus-prompt {gap: 6px}
+  [data-task=gap] .focus-prompt, [data-task=spell] .focus-prompt {flex-direction:column}
+}
+@media (max-width: 610px) and (max-aspect-ratio: 1/1) {
+  .focus-card {gap: clamp(10px, 2.1vh, 23px)}
+  [data-task=find] .focus-options {flex-direction: column; gap: clamp(10px, 1.65vh, 18px)}
+  [data-task=find] .focus-options button {
+    display: grid;
+    grid-template-columns: min(10vh, 80px) 1fr;
+    width: 100%;
+    padding: .18em .6em;
+    border-radius: .8em;
+    font-size: clamp(21px, 6vw, 32px);
+  }
+  [data-task=find] .focus-options svg {width: min(9vh, 80px)}
+  [data-task=find] .focus-pair {font-size: min(14vw, 11vh)}
+}
+@media (max-width: 365px) {
+  .focus-school {padding-inline: 8px}
+  .focus-school header.embedded {margin-inline: 42px 0}
+  .focus-stars {gap: 0; padding: 6px}
+  .focus-stars svg {width:18px}
+  .focus-card {padding-inline: 7px}
+  .focus-feedback {font-size: 14px}
+  .focus-feedback .pill {font-size: 14px; padding-inline: 9px}
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 620px) {
+  .focus-school {padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: max(0px, env(safe-area-inset-bottom))}
+  .focus-school header.embedded {margin-inline: 41px}
+  .focus-school .pill, .focus-school .circle {min-height: 40px; font-size: 16px}
+  .focus-card {
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.4fr);
+    gap: clamp(8px, 2.5vh, 16px);
+    padding: clamp(8px, 2.5vh, 15px);
+    align-items:center;
+    border-radius: 24px;
+    border-width: 4px;
+  }
+  .focus-card h2 {grid-column: 1/-1; font-size:clamp(17px, 5.2vh, 26px)}
+  .focus-prompt {grid-row: 2/4; flex-direction:column; gap: 4px; padding: 7px}
+  .focus-image {width: min(23vh, 112px)}
+  .focus-pair, [data-task=find] .focus-pair {font-size: min(15vw, 19vh)}
+  .focus-gap {font-size: min(4vw, 34px)}
+  .focus-slots {font-size: min(2.65vw, 24px)}
+  .focus-options {gap: 7px}
+  .focus-options button {width: min(12vw, 86px); height: min(12vw, 86px); font-size: min(10vw, 54px)}
+  [data-task=find] .focus-options button {font-size: min(2.4vw, 19px)}
+  [data-task=find] .focus-options span {font-size: min(1em, 1.85vw)}
+  [data-task=find] .focus-options svg {width: min(20vh, 12vw, 125px)}
+  [data-task=spell] .focus-options {max-width: 395px; gap: 11px 6px}
+  [data-task=spell] .focus-options button {
+    width: min(8.6vw, 55px);
+    height: min(12.5vh, 60px);
+    font-size: min(8vh, 36px)
+  }
+  .focus-feedback {font-size: min(2.5vw, 18px); min-height: 40px; gap:8px; padding-top: 6px}
+  .focus-feedback .pill {font-size: min(2.5vw, 17px); padding: 0 10px; gap:3px}
+  .focus-feedback svg {width: 18px}
+  .focus-school .voice-notice {grid-column: 1/-1}
+}

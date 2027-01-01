@@ -9,7 +9,7 @@ const bundle = await build({
   },
 });
 const script = bundle[0].output.find(chunk => chunk.type === 'chunk').code;
-const css = await readFile('src/style.css', 'utf8');
+const css = (await Promise.all(['style','course','practice'].map(name => readFile('src/'+name+'.css','utf8')))).join('\n');
 const font = (await readFile('assets/Nunito.ttf')).toString('base64');
 const notices = await Promise.all(['assets/OFL.txt', 'node_modules/@ekza/space-game-sdk/LICENSE']
   .map(path => readFile(path, 'utf8')));

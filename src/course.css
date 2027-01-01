@@ -1,0 +1,91 @@
+.map .study-link {
+  display:flex;
+  align-items:center;
+  gap:.35em;
+  pointer-events:auto;
+  color:#144888;
+  padding:.65em .8em;
+  min-height:44px;
+  border:3px solid white;
+  background:#fff6c1;
+  font-size:clamp(16px,min(1.65vw,2.7vh),27px);
+}
+.study-link svg {color:#116ab4}
+.study-link:before {border-right-color:#fff6c1}
+.langs button {font-size:clamp(15px,1.3vw,20px);min-width:52px}
+.course-progress {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 0 0;
+  color:#13665b;
+  font-size:clamp(14px,1.65vw,19px);
+}
+.course-progress label {flex-shrink:0}
+.course-progress progress {
+  accent-color:#00ae8e;
+  appearance:none;
+  height:12px;
+  width:100%;
+  min-width:30px;
+  border:0;
+  border-radius:20px;
+  overflow:hidden;
+}
+.course-progress progress::-webkit-progress-bar {background:#d3eae3}
+.course-progress progress::-webkit-progress-value {background:#0cad8c;border-radius:20px}
+.library .page .drill {gap:4px;padding:0 12px;font-size:clamp(15px,1.6vw,22px)}
+.library .grid button svg,.library .grid button i {
+  position:absolute;
+  right:-2px;
+  top:-5px;
+  filter:drop-shadow(0 1px 1px #86540d33);
+}
+.library .grid button i {background:#f9a315;width:12px;height:12px;border-radius:50%;border:2px solid white}
+.library .grid {margin-top:14px}
+@media (max-aspect-ratio:1/1) {
+  .map .study-link {
+    left:1%;
+    top:auto;
+    bottom:100%;
+    font-size:clamp(13px,3.55vw,21px);
+    padding:.5em .7em;
+    min-height:38px;
+    transform:none;
+  }
+  .page .drill {font-size:16px}
+  .library .page {gap:5px}
+  .course-progress {padding-top:5px}
+}
+@media (max-width:550px) {
+  .langs button {min-width:43px;padding:0 5px}
+  .embedded .langs button {min-width:41px;padding:0 4px}
+  .library .grid {margin-top:9px}
+  .library .page .picture {width:min(27vw,12vh)}
+  .library .page .drill {font-size:15px}
+}
+@media(max-width:365px) {
+  .embedded .langs button {min-width:36px;font-size:14px;padding:0 3px}
+  .library .page .drill {padding:0 5px;font-size:14px}
+  .library .page .drill svg {display:none}
+}
+@media (max-aspect-ratio:1/1) and (max-height:730px) {
+  .map .mascot {bottom:2%;left:5%}
+  .map .study-link {font-size:clamp(13px,3.15vw,19px)}
+  .library .page .picture {width:min(22vw,10vh)}
+  .library .grid button {min-height:clamp(28px,5.6vh,39px)}
+  .library .page {padding:6px;gap:4px}
+}
+@media(min-aspect-ratio:1/1) and (max-height:640px), (min-aspect-ratio:19/10) {
+  .map .study-link {font-size:clamp(14px,3.45vh,19px);min-height:37px;top:20%;left:99%}
+  .library .grid {margin-top:9px}
+  .course-progress {padding:0}
+  .library .page .drill {font-size:clamp(13px,2vw,17px)}
+  .library .page .picture {width:min(19vh,120px)}
+  .library .grid button {height:min(9.4vh,54px)}
+}
+@media(min-aspect-ratio:1/1) and (max-width:680px) {
+  .library .page .drill {padding:0 6px}
+  .library .page .drill svg {display:none}
+  .map .study-link {font-size:13px;padding:4px 8px;left:100%;top:32%}
+}

@@ -1,5 +1,11 @@
 # Letter Isles
 
+## 1.1.0 · 2027-01-01
+
+- Learn one letter in four steps. Pick any of the 59 cards, get hints, build words and resume unfinished letters on this device.
+- The alphabet and spoken examples follow А–Я or A–Z. Instructions follow the Space interface in Russian, English or Simplified Chinese.
+- Keep the two mixed games and separate card progress for each alphabet.
+
 ## 1.0.1 · 2027-01-01
 
 - Web and mobile web. Keep controls clear of the Space menu and preview close button on both sides of the screen.

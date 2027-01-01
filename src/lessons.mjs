@@ -1,3 +1,4 @@
+import {restoreCourse} from './course.mjs';
 export const modes = ['book', 'match', 'listen'];
 export const alphabet = {
   ru: [
@@ -36,7 +37,7 @@ export function restore(saved, language) {
   };
   for (const [lang, letters] of Object.entries(alphabet)) {
     const current = valid && saved[lang];
-    const record = state[lang] = { page: letters[current?.page] && Number.isInteger(current.page) ? current.page : 0 };
+    const record = state[lang] = { ...restoreCourse(current, letters.length), page: letters[current?.page] && Number.isInteger(current.page) ? current.page : 0 };
     for (const key of modes) {
       record[key] = letters.map(([ch]) => ch)
         .filter(ch => typeof current?.[key] === 'string' && current[key].includes(ch)).join('');

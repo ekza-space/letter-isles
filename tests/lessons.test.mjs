@@ -64,7 +64,7 @@ test('rejects malformed or out-of-range saves',()=>{
     assert.deepEqual(restore(bad,'en'),restore(null,'en'));
   const r = restore({version:1,lang:'constructor',ru:{page:33, book:'ААXЯ'},en:{page:-1,listen:[]}}, 'ru');
   assert.equal(r.lang,'ru');
-  assert.deepEqual(r.ru,{page:0,book:'АЯ',match:'',listen:''});
+  assert.deepEqual(r.ru,{...restore(null,'ru').ru,book:'АЯ'});
   assert.equal(r.en.page,0);
   assert.equal(r.en.listen,'');
 });
