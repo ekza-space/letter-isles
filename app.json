@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "placements": ["kids"],
+  "permissions": ["save.self", "progress.self", "practice.append"],
+  "units": 59,
+  "steps": 4
+}

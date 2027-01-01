@@ -48,7 +48,8 @@ h1 span:nth-child(4n){color:#8669ef;text-shadow:0 .043em #5f45cc}
 .sign{margin-top:-6%;font-size:clamp(19px,min(2vw,3.2vh),35px);min-height:46px;padding:.42em .9em;gap:.22em;border:3px solid white;box-shadow:0 4px 0 #d9b786,0 9px 13px #0f5a7450}
 .sign svg{color:#168d87;stroke-width:3.8}
 .earned{margin-top:11px;gap:4px;color:#fff;font-size:clamp(15px,1.35vw,22px);background:#076887c9;padding:5px 12px;box-shadow:none}
-.mascot{position:absolute;width:min(23%,28vh);left:38%;bottom:2%;animation:bob 4.7s ease-in-out infinite;pointer-events:none}
+.mascot{position:absolute;width:min(23%,28vh);left:38%;bottom:2%;pointer-events:none}
+.mascot>svg{animation:bob 4.7s ease-in-out infinite}
 .speech{position:absolute;left:93%;top:23%;border-radius:1.6em;padding:.85em 1.15em;white-space:nowrap;transform:rotate(-4deg);font-size:clamp(17px,1.6vw,29px)}
 .speech:before{content:'';position:absolute;left:-9px;bottom:15%;border-top:8px solid transparent;border-right:16px solid var(--ice);border-bottom:7px solid transparent;transform:rotate(-24deg)}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}

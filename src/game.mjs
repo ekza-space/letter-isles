@@ -1,6 +1,7 @@
 import {connectGame} from '@ekza/space-game-sdk/frame';
-import {alphabet, modes, restore, makeRound, award, splitWord} from './lessons.mjs';
+import {alphabet, modes, restore, startRound, solveQuestion, award, splitWord} from './lessons.mjs';
 import {lessonSteps, markStep, recommended} from './course.mjs';
+import {checkpoint} from './checkpoint.mjs';
 import {practice} from './practice.mjs';
 import {kitten} from './kitten.mjs';
 import {island} from './islands.mjs';
@@ -84,6 +85,7 @@ export function start({context, saved, save, exit, embedded}) {
   // The host chooses the interface. The child chooses what to study.
   const ui = context.language === 'ru' || context.language === 'zh' ? context.language : 'en';
   const text = () => copy[ui];
+  const persist = (finished = false) => save(...checkpoint(state, ui, finished));
   let disposeLesson;
   function stopLesson() {
     disposeLesson?.();
@@ -229,14 +231,17 @@ export function start({context, saved, save, exit, embedded}) {
       `<div class="desk">${mode==='book' ? library() : quiz()}</div>`);
     if (focus) view.querySelector(focus)?.focus({preventScroll:true});
   }
-  function page(index) {
+  function select(index) {
     record().page = (index + book().length) % book().length;
     award(record(),'book',target()[0]);
-    save(state);
+  }
+  function page(index) {
+    select(index);
+    persist();
   }
   function train(index) {
     mode = 'book';
-    page(index);
+    select(index);
     const active = record();
     const seen = active.path[index];
     mode = 'practice';
@@ -247,12 +252,12 @@ export function start({context, saved, save, exit, embedded}) {
       render('[data-do="practice"]');
     };
     if (seen < lessonSteps) active.resume = index;
-    save(state);
+    persist();
     root.className = 'learning';
     disposeLesson = practice({
       root:view, lang:state.lang, ui, embedded, index, step:seen === lessonSteps ? 0 : seen,
       speak(row) {
-        if (!state.sound) { state.sound = true; save(state); }
+        if (!state.sound) { state.sound = true; persist(); }
         voice.say(row,state.lang, () => {
           const notice = view.querySelector('.voice-notice');
           if (notice) notice.textContent = text().read;
@@ -260,7 +265,7 @@ export function start({context, saved, save, exit, embedded}) {
       },
       onStep(n) {
         markStep(active,n);
-        save(state);
+        persist(n === lessonSteps);
         pop(true);
       },
       onDone: () => returnToBook(true),
@@ -272,20 +277,20 @@ export function start({context, saved, save, exit, embedded}) {
     const focus = keyboard ? '[data-do="'+action+'"]'+(key!==undefined?'[data-key="'+key+'"]':'') : null;
 
     if (action === 'say') {
-      if (!state.sound) { state.sound = true; save(state); render(focus); }
+      if (!state.sound) { state.sound = true; persist(); render(focus); }
       say(true);
       return;
     }
     voice.stop();
     if (action === 'toggle') {
       state.sound = !state.sound;
-      save(state); render(focus);
+      persist(); render(focus);
       if (state.sound) { if (target() && mode !== 'map') say(true); else pop(false); }
       return;
     }
     if (action === 'ru' || action === 'en') {
       state.lang = action;
-      if (mode === 'book') page(record().page); else save(state);
+      if (mode === 'book') page(record().page); else persist();
       pop(false); render(focus); return;
     }
     if (action === 'resume' || action === 'practice') {
@@ -300,7 +305,10 @@ export function start({context, saved, save, exit, embedded}) {
       if (action !== 'again') mode = action;
       step = 0; clearQuestion();
       if (mode === 'book') page(record().page);
-      else round = makeRound(book(), record()[mode]);
+      else {
+        ({step,round} = startRound(record(),book(),mode));
+        persist();
+      }
       render(keyboard && (mode==='book' ? '.selected' : '.choices button'));
       say(); return;
     }
@@ -317,7 +325,7 @@ export function start({context, saved, save, exit, embedded}) {
       hint = true; render(focus); say();
     } else if (action === 'answer' && !solved) {
       if (key === target()[0]) {
-        solved = true; missed = ''; award(record(),mode,key); save(state);
+        solved = true; missed = ''; solveQuestion(record(),mode,step); persist();
         pop(true); render(keyboard && '[data-do="advance"]');
       } else {
         hint = hint || Boolean(missed); missed = key; render(focus); say();
@@ -345,6 +353,7 @@ export function start({context, saved, save, exit, embedded}) {
   document.addEventListener('keydown',keydown);
   document.addEventListener('visibilitychange',pause);
   render();
+  if (embedded) persist();
   return () => {
     stopLesson();
     void audio?.close().catch(()=>{});

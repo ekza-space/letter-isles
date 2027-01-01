@@ -1,5 +1,11 @@
 # Letter Isles
 
+## 1.2.0 · 2027-01-01
+
+- Continue both alphabets across devices with a Space profile. Guests keep their existing local stars and unfinished lessons.
+- Resume the next question in Match pairs and Word hunt. Orbit Kitten’s practice button now stays still while the kitten moves.
+- SDK 0.3.0 reports progress across 59 lessons and records one practice attempt each time a child finishes a four-step lesson.
+
 ## 1.1.1 · 2027-01-01
 
 - Leave space for the preview player’s close button next to the pronunciation control on narrow screens.

@@ -20,9 +20,13 @@ Choose **Map** to return to the islands. Use Space's **⋯** menu to leave the g
 
 ## Data and access
 
-The game uses the regular sandbox and needs no account or special capabilities. It requests no microphone, chat, tracking or purchases. Art and type are bundled. Speech uses only installed voices reporting local service. A missing voice leaves the visual activities available.
+Play from [Ekza Kids](https://space.ekza.io/space/1#kids/letters) or the Games catalog. The two entrances share the same reviewed game. Guests keep progress on this device. Space can copy guest progress into a signed-in profile after confirmation. A standalone preview has its own local save.
 
-The SDK saves a local snapshot after each new card, completed task, correct answer and preference change. Each letter earns one star per activity. The game remembers both alphabets, the last book pages, sound and language. The two mixed five-question rounds start over on re-entry. Single-letter practice remembers the next task for each letter. Progress belongs to this browser and release. Each release has its own save slot. Space can import card progress from 1.0.1 into 1.1.1. Another device or cleared storage starts fresh. Standalone previews keep a separate local save.
+The [SDK](https://github.com/ekza-space/space-game-sdk/tree/v0.3.0) carries a checkpoint and a short summary to Space over the frame's private message channel. The [course declaration](app.json) requests access to this app’s own saves, progress and practice records. Space handles authentication, cloud storage and conflicts between devices. The game has no account token or database credentials. It requests no microphone, chat, tracking or purchases. Art and type are bundled. Speech uses only installed voices reporting local service. A missing voice leaves the visual activities available.
+
+The version 1 snapshot retains both alphabets, their last book pages, sound, card stars and the next unfinished task for each letter. The game accepts earlier card-only saves and version 1.1.1 checkpoints. Mixed practice remembers the next question and choices independently for each mode and alphabet. A new round starts when all five questions are answered.
+
+[Checkpoint logic](src/checkpoint.mjs) counts the 33 Russian and 26 English letters as 59 lessons. Solving all four tasks earns one lesson star. The final correct answer records a practice attempt with a fresh ID. Russian lessons use alphabet positions `ru-01` to `ru-33`, including `ru-07` for Ё. English lessons use `en-a` to `en-z`. Replaying a letter creates another attempt while keeping its single star. Restoring a checkpoint, browsing cards and playing mixed games never add attempts.
 
 ## Build and verify
 
@@ -37,13 +41,13 @@ npm run build
 Open `build/index.html` in a browser. Try a mistake, a hint and a full round. Switch languages, reopen the game and check both sets of stars.
 
 - [Lesson data and progress](src/lessons.mjs) define the examples, spelling, rounds and save format.
-- [Game controller](src/game.mjs) uses the [Space Game SDK](https://github.com/ekza-space/space-game-sdk/tree/v0.2.0) frame entry point.
+- [Game controller](src/game.mjs) uses the [Space Game SDK](https://github.com/ekza-space/space-game-sdk/tree/v0.3.0) frame entry point.
 - [Illustrations](src/pictures.mjs), [islands](src/islands.mjs), [sea](src/sea.mjs) and [Orbit Kitten](src/kitten.mjs) are drawn as SVG.
 
 ## Release
 
-Run `npm run pack:game` to produce the immutable frame and its manifest under `published/releases/<releaseId>/`. Commit both with the corresponding source. Submit the pinned manifest to [space-games](https://github.com/ekza-space/space-games). Keep earlier releases intact. After catalog approval Space can open the world without a new client build.
+Run `npm run pack:game` to produce the immutable frame and its manifest under `published/releases/<releaseId>/`. Commit both with the corresponding source. Submit the pinned manifest and `--app ../letter-isles/app.json` to [space-games](https://github.com/ekza-space/space-games#learning-apps-pilot) on every update. The reviewer must approve the new release and its permissions. Keep earlier releases intact. After catalog approval Space can open the world without a new client build.
 
 ## Credits
 
-The game and artwork were created for Ekza. Orbit Kitten is an Ekza character. Third-party notices apply to [Nunito](https://github.com/google/fonts/tree/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/nunito) under the [SIL Open Font License](assets/OFL.txt) and the [Game SDK](https://github.com/ekza-space/space-game-sdk/blob/v0.2.0/LICENSE) under MIT. Both notices are included in the HTML.
+The game and artwork were created for Ekza. Orbit Kitten is an Ekza character. Third-party notices apply to [Nunito](https://github.com/google/fonts/tree/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/nunito) under the [SIL Open Font License](assets/OFL.txt) and the [Game SDK](https://github.com/ekza-space/space-game-sdk/blob/v0.3.0/LICENSE) under MIT. Both notices are included in the HTML.

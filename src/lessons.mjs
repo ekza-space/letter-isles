@@ -38,6 +38,10 @@ export function restore(saved, language) {
   for (const [lang, letters] of Object.entries(alphabet)) {
     const current = valid && saved[lang];
     const record = state[lang] = { ...restoreCourse(current, letters.length), page: letters[current?.page] && Number.isInteger(current.page) ? current.page : 0 };
+    for (const key of ['matchRound','listenRound']) {
+      const round = current?.[key];
+      if (validRound(round,letters)) record[key] = {step:round.step, questions:[...round.questions]};
+    }
     for (const key of modes) {
       record[key] = letters.map(([ch]) => ch)
         .filter(ch => typeof current?.[key] === 'string' && current[key].includes(ch)).join('');
@@ -65,6 +69,43 @@ export function makeRound(letters, mastered, random = Math.random) {
       const wrong = shuffled(letters.filter(x => x !== row), random).slice(0, 2);
       return {row, choices: shuffled([row, ...wrong].map(x => x[0]), random)};
     });
+}
+
+// Save only alphabet characters. A quiz row comes from the bundled lesson
+// material even when loading a snapshot written by a different version.
+function validRound(round, letters) {
+  const questions = round?.questions;
+  if (!Number.isInteger(round?.step) || round.step < 0 || round.step >= roundSize ||
+      !Array.isArray(questions) || questions.length !== roundSize) return false;
+  const valid = new Set(letters.map(row => row[0]));
+  const targets = new Set();
+  for (const q of questions) {
+    if (typeof q !== 'string' || q.length !== 4 || ![...q].every(ch => valid.has(ch)) ||
+        new Set(q.slice(1)).size !== 3 || !q.slice(1).includes(q[0])) return false;
+    targets.add(q[0]);
+  }
+  return targets.size === roundSize;
+}
+
+export function startRound(record, letters, mode) {
+  const key = mode + 'Round';
+  if (!record[key]) {
+    const questions = makeRound(letters, record[mode]).map(q => q.row[0] + q.choices.join(''));
+    record[key] = {step:0,questions};
+  }
+  const {step,questions} = record[key];
+  const round = questions.map(q => ({
+    row:letters.find(row => row[0] === q[0]), choices:[...q.slice(1)],
+  }));
+  return {step,round};
+}
+
+export function solveQuestion(record, mode, step) {
+  const key = mode + 'Round';
+  const round = record[key];
+  if (!round || step !== round.step) return;
+  award(record,mode,round.questions[step][0]);
+  if (++round.step === roundSize) delete record[key];
 }
 
 export function award(record, mode, ch) {

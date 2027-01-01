@@ -1,6 +1,6 @@
 {
   "name": "@ekza/letter-isles",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,7 @@
     "pack:game": "npm run build && ekza-game pack --html build/index.html --id letter-isles --title \"Letter Isles · Острова букв\" --out published"
   },
   "devDependencies": {
-    "@ekza/space-game-sdk": "https://raw.githubusercontent.com/ekza-space/space-game-sdk/v0.2.0/published/sdk/ekza-space-game-sdk-0.2.0.tgz",
+    "@ekza/space-game-sdk": "https://raw.githubusercontent.com/ekza-space/space-game-sdk/42aff67075d7d95a503da29e5579547c59408237/published/sdk/ekza-space-game-sdk-0.3.0.tgz",
     "vite": "6.4.3"
   }
 }
